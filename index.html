@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#111a19">
+    <title>Nomad Drive</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="world" aria-label="Игровая карта Nomad Drive"></canvas>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">N</span><span>NOMAD <b>DRIVE</b></span></div>
+        <div class="location"><span class="live-dot"></span><span id="place">Бишкек</span><small>ЧУЙСКАЯ ОБЛАСТЬ</small></div>
+        <div class="weather"><span>☀</span> <span>24°</span><small>ДЕНЬ</small></div>
+      </header>
+      <section class="mission">
+        <span class="mission-icon">↗</span>
+        <div><small>СВОБОДНАЯ ПОЕЗДКА</small><strong>Исследуй Чуйскую долину</strong></div>
+        <span class="mission-hint">ЕЗЖАЙ К ОТМЕТКЕ</span>
+      </section>
+      <section class="speedometer" aria-live="polite">
+        <div class="speed-line"><strong id="speed">0</strong><span>КМ/Ч</span></div>
+        <div class="speed-track"><i id="speed-fill"></i></div>
+        <div class="car-label"><span class="car-dot"></span> КОМПАКТ · 1.0</div>
+      </section>
+      <canvas id="minimap" aria-label="Мини-карта" width="160" height="110"></canvas>
+      <div class="controls-hint">WASD / ← → ↑ ↓ <span>УПРАВЛЕНИЕ</span></div>
+      <div class="touch-controls" aria-label="Сенсорное управление">
+        <div class="steering">
+          <button type="button" data-control="left" aria-label="Повернуть влево">◀</button>
+          <button type="button" data-control="right" aria-label="Повернуть вправо">▶</button>
+        </div>
+        <div class="pedals">
+          <button type="button" data-control="brake" aria-label="Тормоз">ТОРМОЗ</button>
+          <button type="button" data-control="gas" aria-label="Газ">ГАЗ</button>
+        </div>
+      </div>
+      <footer><span>ПРОТОТИП · КАРТА В РАЗРАБОТКЕ</span><span>KYRGYZSTAN · FREE ROAM</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

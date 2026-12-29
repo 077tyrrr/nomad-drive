@@ -1,0 +1,236 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --mint: #b7f36b;
+  --glass: rgba(15, 24, 23, .79);
+  --line: rgba(255, 255, 255, .13);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body { background: #617456; }
+
+#game { position: relative; isolation: isolate; }
+
+#world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #fff;
+  pointer-events: none;
+}
+
+.brand, .location, .weather, .mission, .speedometer, #minimap, .controls-hint, footer {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px 0 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.brand b { color: var(--mint); }
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--mint);
+  color: #142017;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.location {
+  height: 52px;
+  min-width: 190px;
+  display: grid;
+  grid-template-columns: 9px 1fr;
+  align-content: center;
+  column-gap: 8px;
+  padding: 0 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.location small {
+  grid-column: 2;
+  margin-top: 2px;
+  color: #b5c2b9;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+
+.live-dot, .car-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 9px var(--mint);
+}
+
+.weather {
+  margin-left: auto;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weather > span:first-child { color: #ffd76f; font-size: 17px; }
+.weather small { margin-left: 4px; color: #b5c2b9; font: 9px "DM Mono", monospace; }
+
+.mission {
+  position: absolute;
+  z-index: 2;
+  top: 99px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px 11px 11px;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.mission-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(183, 243, 107, .16);
+  color: var(--mint);
+  font-size: 19px;
+}
+
+.mission div { display: grid; gap: 2px; }
+.mission small, .mission-hint { color: #b5c2b9; font: 9px "DM Mono", monospace; letter-spacing: .08em; }
+.mission strong { font-size: 11px; font-weight: 700; }
+.mission-hint { margin-left: 14px; padding-left: 13px; border-left: 1px solid var(--line); }
+
+.speedometer {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: 76px;
+  width: 184px;
+  padding: 12px 14px 11px;
+  border-radius: 13px;
+  color: #fff;
+}
+
+.speed-line { display: flex; align-items: baseline; gap: 7px; }
+.speed-line strong { font: 500 36px "DM Mono", monospace; letter-spacing: -.08em; }
+.speed-line span, .car-label { color: #b5c2b9; font: 9px "DM Mono", monospace; letter-spacing: .08em; }
+.speed-track { height: 3px; margin: 4px 0 10px; overflow: hidden; border-radius: 5px; background: rgba(255, 255, 255, .13); }
+.speed-track i { display: block; width: 0; height: 100%; background: var(--mint); transition: width .1s linear; }
+.car-label { display: flex; align-items: center; gap: 7px; }
+.car-dot { width: 6px; height: 6px; }
+
+#minimap {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  top: 98px;
+  width: 160px;
+  height: 110px;
+  border-radius: 11px;
+}
+
+.controls-hint {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  bottom: 77px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #fff;
+  font: 10px "DM Mono", monospace;
+}
+
+.controls-hint span { margin-left: 8px; color: #a9b5ad; font-size: 8px; }
+
+footer {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  right: 22px;
+  bottom: 17px;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, .8);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .09em;
+}
+
+.touch-controls { display: none; }
+
+@media (max-width: 700px), (pointer: coarse) {
+  .topbar { top: 12px; left: 12px; right: 12px; height: 45px; gap: 8px; }
+  .brand { height: 42px; gap: 7px; padding: 0 9px 0 5px; font-size: 10px; }
+  .brand-mark { width: 29px; height: 29px; font-size: 15px; }
+  .location { height: 42px; min-width: 0; flex: 1; padding: 0 9px; font-size: 10px; }
+  .location small { font-size: 7px; }
+  .weather { height: 38px; gap: 4px; padding: 0 8px; font-size: 10px; }
+  .weather small { display: none; }
+  .mission { top: 69px; left: 12px; gap: 8px; padding: 8px; }
+  .mission-icon { width: 29px; height: 29px; }
+  .mission strong { font-size: 9px; }
+  .mission small { font-size: 7px; }
+  .mission-hint { display: none; }
+  #minimap { top: 69px; right: 12px; width: 118px; height: 81px; }
+  .speedometer { right: 12px; bottom: 112px; width: 133px; padding: 8px 10px; }
+  .speed-line strong { font-size: 28px; }
+  .controls-hint { display: none; }
+  .touch-controls { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 51px; display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
+  .steering, .pedals { display: flex; gap: 8px; pointer-events: auto; }
+  .touch-controls button { border: 1px solid rgba(255,255,255,.25); background: rgba(15,24,23,.68); color: #fff; font: 700 10px "DM Mono", monospace; touch-action: none; backdrop-filter: blur(8px); }
+  .steering button { width: 49px; height: 49px; border-radius: 50%; font-size: 14px; }
+  .pedals button { min-width: 56px; height: 45px; border-radius: 13px; }
+  .pedals button:last-child { color: #152014; border-color: var(--mint); background: var(--mint); }
+  footer { left: 12px; right: 12px; bottom: 8px; font-size: 7px; }
+}
